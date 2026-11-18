@@ -1,0 +1,5 @@
+# Instrucciones de persistencia
+
+Lee `../AGENTS.md`, `../FitGraph-context/docs/00_ESTADO_ACTUAL.md`, `03_ARQUITECTURA.md`, `04_PROPIEDAD_Y_CONSISTENCIA.md` y `06_PLAN_EJECUCION.md` dentro de `../FitGraph-context/docs/`. Inspecciona estado Git, scripts y servicios antes de editar. No destruyas volúmenes, ni resembrar o migrar el Neo4j existente sin un plan validado; no ejecutes comandos destructivos. Revisa el paquete histórico recuperado y sus hashes antes de trasladarlo. Mantén datos ficticios, secretos fuera del repo y migraciones reproducibles. Verifica integridad, cardinalidad, índices y fallos por motor y documenta resultados reales.
+
+La etapa 2A.5 ejecutó pruebas individuales y la 2B probó coordinación mediante backend; consulta `../FitGraph-context/docs/13_RESULTADOS_PERSISTENCIA_2A5.md` y `14_RESULTADOS_BACKEND_2B.md`. Antes de nuevas cargas revisa `README.md`, nombres de proyecto, puertos, volúmenes y credenciales; la base ya contiene datos ficticios. La recuperación tiene límites y la sesión semilla pendiente no tiene operación durable. Mantén las operaciones de borrado físico fuera del flujo normal.

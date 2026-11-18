@@ -1,0 +1,41 @@
+name: fitgraph3-local
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Configure POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Configure POSTGRES_DB}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres:/work/postgres:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  mongodb:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?Configure MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Configure MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:57017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongodb:/work/mongodb:ro
+  neo4j:
+    image: neo4j:2026.10.2
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Configure NEO4J_PASSWORD}"
+    ports:
+      - "127.0.0.1:57474:7474"
+      - "127.0.0.1:57687:7687"
+    volumes:
+      - neo4j_data:/data
+volumes:
+  postgres_data:
+  mongodb_data:
+  neo4j_data:
